@@ -12,14 +12,16 @@ Rectangle {
         anchors.fill: parent
         plugin: Plugin {
             name:"osm"
+            PluginParameter { name: "osm.mapping.custom.host"; value: "https://tiles.openfreemap.org" }
         }
-        center: QtPositioning.coordinate(44.902775, 21.424550)
-        zoomLevel:20
+        // center: QtPositioning.coordinate(44.902775, 21.424550) // Бела Црква
+        center: QtPositioning.coordinate(48.772852, 12.873319)
+        zoomLevel:16
 
         MapQuickItem {
             anchorPoint.x: 12
             anchorPoint.y: 12
-            coordinate: QtPositioning.coordinate(37.7749, -122.4194)
+            coordinate: QtPositioning.coordinate(37.7749, -122.4194) // San Francisco
             sourceItem: Rectangle {
                 width: 24
                 height: 24

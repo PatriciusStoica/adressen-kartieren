@@ -15,7 +15,6 @@ LoginView::~LoginView(){
 
 void LoginView::keyPressEvent(QKeyEvent *event){
     if(event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter){
-        // onKeyPressed();
         if(ui->lineEdit->text() == "hans" && ui->lineEdit_2->text() == "egon34")
             for(const std::function<void()> func : onKeyPressedQueue)
                 func();
