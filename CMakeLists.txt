@@ -9,10 +9,12 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(MAPLIBRE_PATH "D:/Daten/pstoica/maplibre-native-qt")
+set(QMapLibre_DIR "${PROJECT_SOURCE_DIR}/maplibre/install/lib/cmake/QMapLibre")
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets QuickWidgets Location Positioning)
+
+find_package(QMapLibre COMPONENTS Widgets REQUIRED)
 
 set(PROJECT_SOURCES
         main.cpp
@@ -54,6 +56,7 @@ target_link_libraries(loginPlusPlus PRIVATE
     Qt${QT_VERSION_MAJOR}::QuickWidgets
     Qt${QT_VERSION_MAJOR}::Location
     Qt${QT_VERSION_MAJOR}::Positioning
+    QMapLibre::Widgets
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

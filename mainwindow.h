@@ -6,6 +6,8 @@
 #include <QMainWindow>
 #include <QQuickWidget>
 
+#include <QMapLibreWidgets/GLWidget>
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -21,7 +23,8 @@ public:
     ~MainWindow();
 
     LoginView *lv;
-    QQuickWidget *mapWidget;
+    QMapLibre::GLWidget *mapWidget;
+    // QQuickWidget *mapWidget;
 
     void switchViews();
 

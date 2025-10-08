@@ -6,6 +6,10 @@
 #include <QQmlProperty>
 #include <QGeoCoordinate>
 
+#include <QMapLibreWidgets/GLWidget>
+#include <QMapLibre/Settings>
+#include <QMapLibre/Map>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -14,25 +18,20 @@ MainWindow::MainWindow(QWidget *parent)
     setCentralWidget(ui->stackedWidget);
 
     lv = new LoginView(this);
-    // lv->setOnKeyPressed(MainWindow::switchViews);
-    lv->addOnKeyPressed([this](){
-        switchViews();
-    });
+    // lambda to delegate MainWindow::switchViews
+    lv->addOnKeyPressed([this](){switchViews();});
     ui->stackedWidget->addWidget(lv);
 
-    mapWidget = new QQuickWidget(this);
-    mapWidget->setResizeMode(QQuickWidget::SizeRootObjectToView);
-    mapWidget->setSource(QUrl::fromLocalFile("../../map.qml"));
+    QMapLibre::Settings mapSettings = QMapLibre::Settings(QMapLibre::Settings::MapTilerProvider);
+    mapSettings.setApiKey("jwnqBG1rKhdAMKifp8UX");
+    mapSettings.setApiBaseUrl("https://api.maptiler.com");
+    mapWidget = new QMapLibre::GLWidget(mapSettings);
+
+    mapWidget->show();
+
     ui->stackedWidget->addWidget(mapWidget);
-
-
-
     ui->stackedWidget->setCurrentWidget(lv);
-    // ui->stackedWidget->setCurrentWidget(mapWidget);
-
-
-    // b = new QPushButton("Click",this);
-    // setCentralWidget(b);
+    qDebug()<<"endof MainWindow::constr";
 }
 
 void MainWindow::switchViews(){

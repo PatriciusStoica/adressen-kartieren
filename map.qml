@@ -10,10 +10,14 @@ Rectangle {
     Map{
         id: map
         anchors.fill: parent
+        // plugin: Plugin {
+                    // name: "maptiler"
+                    // PluginParameter { name: "maptiler.access.token"; value: "https://api.maptiler.com/maps/{style}/{z}/{x}/{y}.png?key=jwnqBG1rKhdAMKifp8UX" }
+        // }
         plugin: Plugin {
-            name:"osm"
-            PluginParameter { name: "osm.mapping.custom.host"; value: "https://tiles.openfreemap.org" }
-        }
+                name: "mapbox"
+                PluginParameter { name: "mapbox.access.token"; value: "https://api.maptiler.com/maps/{style}/{z}/{x}/{y}.png?key=jwnqBG1rKhdAMKifp8UX" }
+            }
         // center: QtPositioning.coordinate(44.902775, 21.424550) // Бела Црква
         center: QtPositioning.coordinate(48.772852, 12.873319)
         zoomLevel:16

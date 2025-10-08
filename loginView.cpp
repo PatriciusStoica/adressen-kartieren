@@ -8,6 +8,8 @@ LoginView::LoginView(QWidget *parent)
     ,ui(new Ui::LoginView){
     ui->setupUi(this);
     ui->lineEdit_2->setEchoMode(QLineEdit::Password);
+
+    qDebug()<<"endof login_constr";
 }
 LoginView::~LoginView(){
     delete ui;
