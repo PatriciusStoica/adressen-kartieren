@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(loginPlusPlus VERSION 0.1 LANGUAGES CXX)
+project(addressen-kartieren VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -24,33 +24,36 @@ set(PROJECT_SOURCES
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(loginPlusPlus
+    qt_add_executable(addressen-kartieren
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         loginView.h
         loginView.cpp
         loginView.ui
         map.qml
+        custommapwidget.h
+        custommapwidget.cpp
+
     )
 # Define target properties for Android with Qt 6 as:
-#    set_property(TARGET loginPlusPlus APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
+#    set_property(TARGET addressen-kartieren APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
 #                 ${CMAKE_CURRENT_SOURCE_DIR}/android)
 # For more information, see https://doc.qt.io/qt-6/qt-add-executable.html#target-creation
 else()
     if(ANDROID)
-        add_library(loginPlusPlus SHARED
+        add_library(addressen-kartieren SHARED
             ${PROJECT_SOURCES}
         )
 # Define properties for Android with Qt 5 after find_package() calls as:
 #    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
     else()
-        add_executable(loginPlusPlus
+        add_executable(addressen-kartieren
             ${PROJECT_SOURCES}
         )
     endif()
 endif()
 
-target_link_libraries(loginPlusPlus PRIVATE
+target_link_libraries(addressen-kartieren PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Quick
     Qt${QT_VERSION_MAJOR}::QuickWidgets
@@ -63,9 +66,9 @@ target_link_libraries(loginPlusPlus PRIVATE
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
 if(${QT_VERSION} VERSION_LESS 6.1.0)
-  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.loginPlusPlus)
+  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.addressen-kartieren)
 endif()
-set_target_properties(loginPlusPlus PROPERTIES
+set_target_properties(addressen-kartieren PROPERTIES
     ${BUNDLE_ID_OPTION}
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
@@ -74,12 +77,12 @@ set_target_properties(loginPlusPlus PROPERTIES
 )
 
 include(GNUInstallDirs)
-install(TARGETS loginPlusPlus
+install(TARGETS addressen-kartieren
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
 if(QT_VERSION_MAJOR EQUAL 6)
-    qt_finalize_executable(loginPlusPlus)
+    qt_finalize_executable(addressen-kartieren)
 endif()

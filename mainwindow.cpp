@@ -9,6 +9,8 @@
 #include <QMapLibreWidgets/GLWidget>
 #include <QMapLibre/Settings>
 #include <QMapLibre/Map>
+#include <QStandardPaths>
+#include "custommapwidget.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -22,15 +24,17 @@ MainWindow::MainWindow(QWidget *parent)
     lv->addOnKeyPressed([this](){switchViews();});
     ui->stackedWidget->addWidget(lv);
 
-    QMapLibre::Settings mapSettings = QMapLibre::Settings(QMapLibre::Settings::MapTilerProvider);
-    mapSettings.setApiKey("jwnqBG1rKhdAMKifp8UX");
-    mapSettings.setApiBaseUrl("https://api.maptiler.com");
-    mapWidget = new QMapLibre::GLWidget(mapSettings);
+    QMapLibre::Settings mapSettings;
+    mapSettings.setCacheDatabasePath("../maplibre-cache.db");
+
+    mapWidget = new CustomMapWidget(mapSettings);
+    //mapWidget = new QMapLibre::GLWidget(mapSettings);
+
 
     mapWidget->show();
 
     ui->stackedWidget->addWidget(mapWidget);
-    ui->stackedWidget->setCurrentWidget(lv);
+    ui->stackedWidget->setCurrentWidget(mapWidget);
     qDebug()<<"endof MainWindow::constr";
 }
 

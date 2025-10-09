@@ -7,6 +7,7 @@
 #include <QQuickWidget>
 
 #include <QMapLibreWidgets/GLWidget>
+#include "custommapwidget.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -23,7 +24,8 @@ public:
     ~MainWindow();
 
     LoginView *lv;
-    QMapLibre::GLWidget *mapWidget;
+    CustomMapWidget *mapWidget;
+    // QMapLibre::GLWidget *mapWidget;
     // QQuickWidget *mapWidget;
 
     void switchViews();
