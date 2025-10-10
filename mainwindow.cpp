@@ -30,6 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
     mapWidget->show();
 
     ui->stackedWidget->addWidget(mapWidget);
+    ui->stackedWidget->addWidget(lv);
     ui->stackedWidget->setCurrentWidget(mapWidget);
     qDebug()<<"endof MainWindow::constr";
 }
