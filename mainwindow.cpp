@@ -25,12 +25,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->stackedWidget->addWidget(lv);
 
     QMapLibre::Settings mapSettings;
-    mapSettings.setCacheDatabasePath("../maplibre-cache.db");
-
+    mapSettings.setCacheDatabasePath("../../maplibre-cache.db");
     mapWidget = new CustomMapWidget(mapSettings);
-    //mapWidget = new QMapLibre::GLWidget(mapSettings);
-
-
     mapWidget->show();
 
     ui->stackedWidget->addWidget(mapWidget);
