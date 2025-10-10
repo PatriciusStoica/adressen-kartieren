@@ -43,6 +43,7 @@ void CustomMapWidget::mouseReleaseEvent(QMouseEvent* ev) {
         dragging_ = false;
     else {
         // if use was not dragging, a map-pin will be placed
+        if(ev->button() & Qt::LeftButton )
         addMapPin(map()->coordinateForPixel(ev->position()));
     }
     QMapLibre::GLWidget::mouseReleaseEvent(ev);
