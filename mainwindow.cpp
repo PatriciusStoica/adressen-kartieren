@@ -16,35 +16,37 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);
-    setCentralWidget(ui->stackedWidget);
+    // ui->setupUi(this);
 
     lv = new LoginView(this);
     // lambda to delegate MainWindow::switchViews
     lv->addOnKeyPressed([this](){switchViews();});
-    ui->stackedWidget->addWidget(lv);
 
     QMapLibre::Settings mapSettings;
     mapSettings.setCacheDatabasePath("../../maplibre-cache.db");
     mapWidget = new CustomMapWidget(mapSettings);
-    mapWidget->show();
+    mapWidget->setParent(this);
 
-    ui->stackedWidget->addWidget(mapWidget);
-    ui->stackedWidget->addWidget(lv);
-    ui->stackedWidget->setCurrentWidget(mapWidget);
+    setCentralWidget(mapWidget);
     qDebug()<<"endof MainWindow::constr";
 }
 
 void MainWindow::switchViews(){
-    if(ui->stackedWidget->currentWidget() == lv)
-        ui->stackedWidget->setCurrentWidget(mapWidget);
+    if(ui->centralwidget == lv)
+        setCentralWidget(mapWidget);
     else
-        ui->stackedWidget->setCurrentWidget(lv);
+        setCentralWidget(lv);
+}
+
+void MainWindow::closeEvent(QCloseEvent* e){
+    qApp->exit(0);
+    qApp->quit();
 }
 
 MainWindow::~MainWindow()
 {
+    qDebug() << "~MainWindow";
     delete ui;
-    delete lv;
-    delete mapWidget;
+    lv->deleteLater();
+    mapWidget->deleteLater();
 }

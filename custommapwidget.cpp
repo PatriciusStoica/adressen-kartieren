@@ -1,6 +1,7 @@
 #include "custommapwidget.h"
 #include <QKeyEvent>
 #include <QStyleHints>
+#include <QThreadPool>
 
 void CustomMapWidget::initializeGL() {
     QMapLibre::GLWidget::initializeGL();
@@ -79,4 +80,19 @@ void CustomMapWidget::addMapPin(const QMapLibre::Coordinate& coord){
         qDebug() << "Clicked at:" << coord.first << "," << coord.second
                  << " marker id:" << id;
     }
+}
+
+CustomMapWidget::~CustomMapWidget(){
+    qDebug() << "~CustomMapWidget";
+    if (QMapLibre::Map* m = map()) {
+        // Stops any network activity and clears cached tiles
+        m->setStyleJson(R"({"version":8,"sources":{},"layers":[]})");
+        m->setBearing(0.0);
+        m->setPitch(0.0);
+        m->deleteLater();
+    }
+    disconnect();
+    qDebug() << "Active threads in global QThreadPool:"
+             << QThreadPool::globalInstance()->activeThreadCount();
+    QCoreApplication::exit(0);  // Force exit the app, bypassing the event loop
 }

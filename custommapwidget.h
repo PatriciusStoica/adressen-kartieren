@@ -8,6 +8,7 @@ class CustomMapWidget : public QMapLibre::GLWidget {
     Q_OBJECT
 public:
     using QMapLibre::GLWidget::GLWidget;
+    ~CustomMapWidget();
 protected:
     void initializeGL() override;
 private slots:

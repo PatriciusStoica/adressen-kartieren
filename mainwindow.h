@@ -25,8 +25,7 @@ public:
 
     LoginView *lv;
     CustomMapWidget *mapWidget;
-    // QMapLibre::GLWidget *mapWidget;
-    // QQuickWidget *mapWidget;
+    void closeEvent(QCloseEvent* e) override;
 
     void switchViews();
 
