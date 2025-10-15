@@ -12,6 +12,8 @@
 #include <QStandardPaths>
 #include "custommapwidget.h"
 
+#include <windows.h>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -46,7 +48,17 @@ void MainWindow::closeEvent(QCloseEvent* e){
 MainWindow::~MainWindow()
 {
     qDebug() << "~MainWindow";
-    delete ui;
-    lv->deleteLater();
-    mapWidget->deleteLater();
+    if(ui)
+        delete ui;
+    qDebug() << "past ui";
+    if(lv)
+        delete lv;
+    qDebug() << "past lv";
+    if(mapWidget)
+        delete mapWidget;
+    qDebug() << "past mapWidget";
+
+    // important: this whole application is supposed to die when this window closes
+    // this basicly give the program a shot to the head: it simply dies
+    TerminateProcess(GetCurrentProcess(),0);
 }

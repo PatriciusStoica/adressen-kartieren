@@ -85,14 +85,25 @@ void CustomMapWidget::addMapPin(const QMapLibre::Coordinate& coord){
 CustomMapWidget::~CustomMapWidget(){
     qDebug() << "~CustomMapWidget";
     if (QMapLibre::Map* m = map()) {
-        // Stops any network activity and clears cached tiles
+        // stop any network activity and clears cached tiles
         m->setStyleJson(R"({"version":8,"sources":{},"layers":[]})");
         m->setBearing(0.0);
         m->setPitch(0.0);
-        m->deleteLater();
+
+        // Remove annotations
+        for (auto id : markerIds)
+            m->removeAnnotation(id);
+        markerIds.clear();
+
+        qDebug() << "deleting map";
+        // if(m)
+            // delete m;
+        qDebug() << "not (ok) deleted map";
     }
-    disconnect();
+
     qDebug() << "Active threads in global QThreadPool:"
              << QThreadPool::globalInstance()->activeThreadCount();
-    QCoreApplication::exit(0);  // Force exit the app, bypassing the event loop
+    dumpObjectTree();
 }
+
+
